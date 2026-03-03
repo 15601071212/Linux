@@ -1,0 +1,13 @@
+Value BoardName (\S+)
+Value MaxNum (\d+)
+Value TotalNum (\d+)
+Value WorkingNum (\d+)
+Value StandbyNum (\d+)
+Value Capability (\S+)
+
+Start
+  ^[^N].*
+  ^Name\s+MaxNum\s+TotalNum\s+WorkingNum\s+StandbyNum\s+Capability -> Data
+
+Data
+  ^${BoardName}\s+${MaxNum}\s+${TotalNum}\s+${WorkingNum}\s+${StandbyNum}\s+${Capability} -> Record
